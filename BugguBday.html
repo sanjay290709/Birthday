@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Buggu ❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #1a1a2e, #0f0f1b 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    /* Screens */
+    .screen {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      opacity: 0;
+      transition: 1s ease;
+      pointer-events: none;
+      padding: 20px;
+    }
+
+    .active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Card */
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px);
+      padding: 35px;
+      border-radius: 25px;
+      max-width: 420px;
+      width: 95%;
+      box-shadow: 0 0 40px rgba(255, 0, 120, 0.3);
+    }
+
+    /* Button */
+    button {
+      margin-top: 20px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff1e56;
+    }
+
+    /* Animated Name */
+    .name {
+      font-size: 34px;
+      font-weight: bold;
+      background: linear-gradient(45deg, #ff4d6d, #ffb6c1, #ffffff);
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: glow 2s infinite alternate;
+      margin: 10px 0;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #ff4d6d;
+      }
+
+      to {
+        text-shadow: 0 0 30px #ffb6c1;
+      }
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      animation: floatUp 8s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh);
+      }
+
+      to {
+        transform: translateY(-10vh);
+      }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      animation: fall 4s linear infinite;
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(-10vh) rotate(0deg);
+      }
+
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    /* Firework */
+    .firework {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: yellow;
+      border-radius: 50%;
+      animation: burst 1s ease-out forwards;
+    }
+
+    @keyframes burst {
+      from {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      to {
+        opacity: 0;
+        transform: scale(18);
+      }
+    }
+
+    .surprise-img {
+      width: 220px;
+      max-width: 80%;
+      border-radius: 20px;
+      margin-top: 15px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id="music" loop>
+    <source src="bgmusic.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 🔐 SECRET WORD SCREEN -->
+  <div id="s0" class="screen active">
+    <div class="card">
+      <h3>Only for Buggu ❤️</h3>
+      <p>Enter the secret word to unlock your birthday surprise</p>
+      <br>
+      <input id="secret" placeholder="Type here"
+        style="padding:10px;border-radius:20px;border:none;text-align:center;width:80%;">
+      <br>
+      <button onclick="checkSecret()">Unlock</button>
+      <p id="error" style="color:#ff7fa1;margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <!-- SCREEN 1 -->
+  <div id="s1" class="screen">
+    <div class="card">
+      <h3>Tap to Begin Something Special ❤️</h3>
+      <button onclick="nextScreen(1)">Start</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div id="s2" class="screen">
+    <div class="card">
+      <p>Tonight, the world feels a little softer…</p>
+      <p class="name" id="typed"></p>
+      <p>Because it’s your birthday.</p>
+      <button onclick="nextScreen(2)">Continue</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3 -->
+  <div id="s3" class="screen">
+    <div class="card">
+      <p>
+        Bccha............<br><br>
+        On your birthday,<br>
+        I don’t just wish you success.<br>
+        I wish you peace.<br>
+        I wish you confidence.<br>
+        I wish you a heart that always feels valued.<br><br>
+        And I hope you never forget<br>
+        how deeply you matter.
+      </p>
+      <button onclick="nextScreen(3)">One More Thing</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 4 -->
+  <div id="s4" class="screen">
+    <div class="card">
+      <p>
+        You’re not just growing older today.<br><br>
+        You’re growing stronger.<br>
+        More beautiful.<br>
+        More you.<br><br>
+        And I feel lucky…<br>
+        that I get to witness that.
+      </p>
+      <button onclick="nextScreen(4)">Final Surprise</button>
+    </div>
+  </div>
+
+  <!-- FINAL SCREEN -->
+  <div id="s5" class="screen">
+    <div class="card">
+      <pre>
+Happy Birthday, Bccha ❤️
+If I could gift you something,
+It wouldn’t be just flowers or cake.
+It would be consistency.
+Support.
+Loyalty.
+And a future where you never feel alone.
+So tell me…
+Will you let me keep choosing you,
+today and every birthday after?
+</pre>
+
+      <img src="image.jpg" class="surprise-img">
+
+      <p style="margin-top:20px;"><b>Forever yours,<br>Puchki ❤️</b></p>
+    </div>
+  </div>
+
+  <script>
+
+    /* 🔐 Secret Check */
+    function checkSecret() {
+      let value = document.getElementById("secret").value.trim().toLowerCase();
+
+      if (value === "buggu") {
+        document.getElementById("s0").classList.remove("active");
+        document.getElementById("s1").classList.add("active");
+        document.getElementById("music").play();
+      }
+      else {
+        document.getElementById("error").innerText = "That’s not the right word 😌";
+      }
+    }
+
+    /* Screen Navigation */
+    function nextScreen(step) {
+      document.getElementById("s" + step).classList.remove("active");
+      document.getElementById("s" + (step + 1)).classList.add("active");
+
+      if (step === 4) {
+        confetti();
+        fireworks();
+      }
+    }
+
+    /* Typing Animation */
+    function typeName() {
+      let text = "Bccha";
+      let i = 0;
+      function typing() {
+        if (i < text.length) {
+          document.getElementById("typed").innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typing, 150);
+        }
+      }
+      typing();
+    }
+    typeName();
+
+    /* Floating Hearts */
+    for (let i = 0; i < 25; i++) {
+      let h = document.createElement("div");
+      h.className = "heart";
+      h.innerHTML = "❤️";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = (15 + Math.random() * 20) + "px";
+      h.style.animationDuration = (6 + Math.random() * 6) + "s";
+      document.body.appendChild(h);
+    }
+
+    /* Confetti */
+    function confetti() {
+      for (let i = 0; i < 60; i++) {
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = `hsl(${Math.random() * 360},100%,60%)`;
+        document.body.appendChild(c);
+      }
+    }
+
+    /* Fireworks */
+    function fireworks() {
+      for (let i = 0; i < 20; i++) {
+        let f = document.createElement("div");
+        f.className = "firework";
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.top = Math.random() * 80 + "vh";
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1000);
+      }
+    }
+
+  </script>
+
+</body>
+
+</html>
